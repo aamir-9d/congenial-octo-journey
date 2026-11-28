@@ -14,7 +14,7 @@ difference makes them look like two businesses.
 | --- | --- |
 | Name | E2E Apps |
 | Website | https://e2eapp.com |
-| Email | hello@e2eapp.com |
+| Email | info@e2eapp.com |
 | Category | Mobile app marketing / marketing analytics consultancy |
 | Founded | [YEAR] |
 | Location | [CITY, COUNTRY], serving clients worldwide (remote) |
