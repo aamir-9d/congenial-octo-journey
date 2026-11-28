@@ -96,4 +96,4 @@ Then segment performance by network. Different surfaces reward different lengths
 
 ## The short version
 
-Creative coverage decides which auctions you are allowed to enter. Creative quality decides how cheaply you win them. Most teams work on the second while the first is still half-finished — and filling the empty slots requires no new ideas at all, only the missing shapes.
+Creative coverage decides which auctions you are allowed to enter, as long as [the app's own quality score](/blog/app-quality-is-an-ad-serving-gate) keeps the store's surfaces open. Creative quality decides how cheaply you win them. Most teams work on the second while the first is still half-finished — and filling the empty slots requires no new ideas at all, only the missing shapes.

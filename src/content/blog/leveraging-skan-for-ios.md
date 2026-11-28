@@ -103,10 +103,8 @@ The PCM report is in JSON and looks like this:
 5. `trigger_data`
 6. `version`
 
-## How MMPs can reduce your ad spend by preventing ad fraud
-
-Mobile Measurement Partners (MMPs) offer critical insights into which networks genuinely contribute to installs, helping reduce wasted ad spend. By accurately attributing installs to the correct ad network, MMPs expose ad networks that falsely claim user acquisition. This allows you to reclaim spent budgets by flagging fraudulent claims and improving ROI by preventing future ad fraud. Alternatively, if you receive a copy of the postback on your server, you can parse it to validate which ad networks truly contributed to the acquisition, helping you to monitor for any discrepancies directly.
-
 ## Conclusion
 
-Mastering SKAN empowers advertisers to stay competitive in the iOS ecosystem. By optimizing ad attribution and aligning with privacy standards, you can drive meaningful results while building trust with users and preventing ad fraud.
+Mastering SKAN empowers advertisers to stay competitive in the iOS ecosystem. By optimizing ad attribution and aligning with privacy standards, you can drive meaningful results while building trust with users.
+
+This post predates AdAttributionKit, Apple's newer framework that works alongside SKAdNetwork. How the two fit together today is covered on the [SKAN and AdAttributionKit setup](/services/skan-adattributionkit-setup) page.
