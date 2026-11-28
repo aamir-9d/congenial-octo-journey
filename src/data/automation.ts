@@ -29,10 +29,13 @@
  * ── Capability limits ────────────────────────────────────────────────────
  *
  * Kept beside each example rather than buried, per the brief. The expensive
- * ones stay stated: the official Google Ads MCP server is read-only, the
- * official Google Analytics MCP server serves reporting reads and does not edit
- * Analytics configuration, and there is no official Google-maintained AdMob MCP
- * server.
+ * ones stay stated: the official Google Ads MCP server's reporting tools are
+ * read-only and none of its tools changes a budget (its only write tools
+ * create assets and manage labels, after a confirmation); the official Google
+ * Analytics MCP server serves reporting reads and, with its opt-in write tools
+ * left off, does not edit Analytics configuration; and there is no official
+ * Google-maintained AdMob MCP server. Checked against both READMEs on
+ * 28 November 2026.
  */
 
 /**
@@ -346,7 +349,7 @@ export const EXAMPLES: ExampleState[] = [
       'Spend alone cannot say whether this bought more volume or a worse auction.',
     ],
     limit:
-      'Reporting only. The official Google Ads MCP server is read-only — a budget change is a separate authorised step.',
+      'Reporting only. The official Google Ads MCP server reads reports and has no tool that changes a budget, so a budget change is a separate authorised step.',
   },
   {
     id: 'behaviour',
@@ -377,7 +380,7 @@ export const EXAMPLES: ExampleState[] = [
       'The counts locate the step. They do not explain the refusal.',
     ],
     limit:
-      'The official Google Analytics MCP server serves reporting reads. It does not edit Analytics configuration, so the events have to exist before they can be read.',
+      'The official Google Analytics MCP server serves reporting reads. With its optional write tools left off, as we run it, it does not edit Analytics configuration, so the events have to exist before they can be read.',
   },
   {
     id: 'earnings',

@@ -24,6 +24,7 @@ import {
   DISCLOSURES,
   EXAMPLES,
 } from '../data/automation.ts';
+import { GUIDES, HELP_HREF } from '../data/mcp-guides.ts';
 
 /**
  * /automation
@@ -42,7 +43,10 @@ import {
  * Sequence:
  *   1  header: label, h1, lead, the address, the action, a sample chat
  *   2  three steps
- *   3  every platform through one connection, with the connections panel
+ *   3  every platform through one connection, with the connections panel;
+ *      then, while account connection is not open, the free set-up guides
+ *      (#guides): connect each platform to your assistant yourself today, and
+ *      ask us through the contact form if you get stuck. Step 02 links here.
  *   4  ask a business question: the live example report (Investigation.astro)
  *   5  what's inside: the method tools, and the account data
  *   6  security
@@ -250,6 +254,12 @@ const reads = PLATFORMS.filter((p) => p.reads);
                     </span>
                     <h3 class="gcard__title step__title">{s.title}</h3>
                     <p class="gcard__text">{s.body}</p>
+                    {s.n === '02' && !ACCOUNTS_OPEN && (
+                      <a href="#guides" class="step__more" data-guides-link>
+                        Connect them yourself today
+                        <Icon name="arrow-right" size={15} />
+                      </a>
+                    )}
                     <span class:list={['step__foot', { 'is-accent': i === 0 }]}>{s.foot}</span>
                   </li>
                 ))
@@ -323,6 +333,59 @@ const reads = PLATFORMS.filter((p) => p.reads);
             }
           </div>
         </div>
+
+        {
+          !ACCOUNTS_OPEN && (
+            <div id="guides" class="wrap guides" data-guides>
+              <div class="shead" data-reveal="1">
+                <p class="shead__label">Connect it yourself · free guides</p>
+                <h2 class="shead__title">Until then, connect them yourself.</h2>
+                <p class="shead__aside">
+                  The same five platforms we read every day, connected straight to your assistant with each
+                  platform's own server. Step by step, read-only first, and free. These guides do not use our server: some
+                  of them can make changes, and each guide switches those tools off.
+                </p>
+              </div>
+
+              <div class="sbody">
+                <div class="ggrid ggrid--3 swipe guides__row" data-swipe>
+                  {GUIDES.map((g, i) => (
+                    <a
+                      class="gcard guide"
+                      href={`${base}/automation/guides/${g.slug}`}
+                      style={`--gx:${GLOW[i % GLOW.length]}`}
+                    >
+                      <span class="gcard__kicker">{g.covers}</span>
+                      <span class="gcard__title">{g.name}</span>
+                      <span class="gcard__text">{g.card}</span>
+                      <span class="gcard__go">
+                        Open the {g.name} guide
+                        <Icon name="arrow-right" size={15} />
+                      </span>
+                    </a>
+                  ))}
+                </div>
+                <div class="swipe__meta" data-swipe-meta aria-hidden="true">
+                  <span class="swipe__dots" data-swipe-dots>{GUIDES.map(() => <i />)}</span>
+                  <span data-swipe-count>1 of {GUIDES.length}</span>
+                </div>
+
+                <div class="ghelp">
+                  <div class="ghelp__copy">
+                    <p class="ghelp__title">Stuck on a step? We will get it connected.</p>
+                    <p class="ghelp__text">
+                      Tell us which guide, which step and what you see on screen. Never send us a key or a key file.
+                    </p>
+                  </div>
+                  <a href={`${base}${HELP_HREF}`} class="btn-primary">
+                    Ask us to connect it
+                    <Icon name="arrow-right" size={16} />
+                  </a>
+                </div>
+              </div>
+            </div>
+          )
+        }
       </section>
 
       {/* --------------------------------------------- 4 · the evidence --- */}
@@ -887,6 +950,65 @@ const reads = PLATFORMS.filter((p) => p.reads);
 
   .step__foot.is-accent {
     color: var(--color-accent-text);
+  }
+
+  /* Step 02's way to the free guides while self-serve connection is not open. */
+  .step__more {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s2);
+    min-height: 44px;
+    margin-top: var(--s4);
+    font-weight: var(--fw-semibold);
+    color: var(--color-accent-text);
+  }
+
+  /* --- 3b · the free set-up guides ------------------------------------------ */
+
+  .guides {
+    margin-top: clamp(64px, 9vw, 120px);
+    /* Step 02 jumps here; land below the sticky nav. */
+    scroll-margin-top: 96px;
+  }
+
+  .guide {
+    min-height: 260px;
+  }
+
+  @media (min-width: 700px) {
+    .guides__row {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .ghelp {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s6) var(--s8);
+    margin-top: var(--s8);
+    padding: clamp(20px, 3vw, 32px);
+    border-radius: var(--radius-lg);
+    background: rgba(var(--rgb-accent), 0.07);
+    box-shadow: inset 0 0 0 1px rgba(var(--rgb-accent), 0.55);
+  }
+
+  .ghelp__copy {
+    flex: 1 1 360px;
+    min-width: 0;
+  }
+
+  .ghelp__title {
+    font-size: clamp(19px, 1.8vw, 22px);
+    font-weight: var(--fw-semibold);
+    line-height: 1.25;
+    color: var(--color-text);
+  }
+
+  .ghelp__text {
+    margin-top: var(--s2);
+    color: var(--color-text-2);
   }
 
   /* --- 3 · one connection --------------------------------------------------- */

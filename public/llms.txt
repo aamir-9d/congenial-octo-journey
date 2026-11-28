@@ -24,6 +24,9 @@ E2E Apps is two specialists: one owns the growth loop, the second owns the infra
 
 - [App payback calculator](https://e2eapp.com/payback-calculator): Estimate the day an install pays back its acquisition cost, for subscription or ad-monetised apps. A planning estimate, not a forecast.
 - [Products](https://e2eapp.com/products): Monetization Scout, ASO Suite and ASO Agent, each with a full overview.
+- [Set-up guide: Claude](https://e2eapp.com/automation/guides/claude): Free guide to connecting Claude Code or Claude desktop to Google Ads, GA4, AdMob, Google Play and RevenueCat through MCP servers, read-only first.
+- [Set-up guide: Codex and ChatGPT](https://e2eapp.com/automation/guides/codex): The same five connections for Codex, and RevenueCat in the ChatGPT app.
+- [Set-up guide: Gemini](https://e2eapp.com/automation/guides/gemini): The same five connections for Gemini CLI, and RevenueCat in the Gemini app.
 
 ## About
 

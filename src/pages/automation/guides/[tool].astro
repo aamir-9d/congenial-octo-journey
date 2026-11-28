@@ -1,0 +1,842 @@
+---
+import Prose from '../../../layouts/Prose.astro';
+import {
+  GUIDES,
+  GUIDES_UPDATED,
+  HELP_HREF,
+  PATHS,
+  PLAY_READ_TOOLS,
+  READ_TOOLS,
+  CLAUDE_DENY,
+  RC_URL,
+  type Guide,
+} from '../../../data/mcp-guides.ts';
+
+/**
+ * /automation/guides/claude, /codex, /gemini
+ *
+ * One free set-up guide per assistant: connect it straight to Google Ads, GA4,
+ * AdMob, Google Play and RevenueCat with the platforms' own MCP servers and two
+ * open-source ones (AdMob, Google Play). This is not the E2E Apps server; the
+ * opening paragraph says so and links to it.
+ *
+ * Everything the platforms need is written once here. Everything that differs
+ * by assistant (commands, config, the read-only lock) comes from GUIDES in
+ * src/data/mcp-guides.ts.
+ *
+ * Every h2 becomes an entry in the "On this page" card (Prose builds it from
+ * the headings). Short help notes after the set-up, Google, Play and RevenueCat
+ * steps, and a closing help section, all lead to the contact form.
+ */
+export function getStaticPaths() {
+  return GUIDES.map((g) => ({ params: { tool: g.slug }, props: { g } }));
+}
+
+const { g } = Astro.props as { g: Guide };
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const help = `${base}${HELP_HREF}`;
+const path = `/automation/guides/${g.slug}`;
+const isGemini = g.slug === 'gemini';
+const isClaude = g.slug === 'claude';
+const tool = isClaude ? 'Claude' : isGemini ? 'Gemini CLI' : 'Codex';
+---
+
+<Prose
+  title={g.title}
+  description={g.description}
+  path={path}
+  heading={g.heading}
+  updated={GUIDES_UPDATED}
+  lead={g.lead}
+  trail={[
+    { name: 'Automation', path: '/automation' },
+    { name: `${g.name} set-up guide`, path },
+  ]}
+>
+  <nav class="guide-switch" aria-label="Choose your assistant">
+    {
+      GUIDES.map((o) => (
+        <a
+          href={`${base}/automation/guides/${o.slug}`}
+          class:list={['guide-switch__link', { 'is-on': o.slug === g.slug }]}
+          aria-current={o.slug === g.slug ? 'page' : undefined}
+        >
+          {o.name}
+        </a>
+      ))
+    }
+  </nav>
+
+  <p>
+    This guide connects {tool} straight to five platforms, using MCP servers made by Google, by
+    RevenueCat and by two open-source authors. It is the setup E2E Apps runs every day, written out so
+    you can copy it. It is free, and nothing here needs an account with us.
+  </p>
+  <p>
+    It is not our own server. <a href={`${base}/automation`} class="link">The E2E Apps MCP</a> is
+    read-only by design and does not connect your accounts yet. The servers in this guide do, and three
+    of them (Google Ads, Google Play and RevenueCat) can also make changes. The guide limits them before
+    you use them: with read-only account permissions where the platform offers them, and by switching
+    tools off in {tool}.
+  </p>
+
+  <p class="prose__note">
+    <strong>Stuck at any step?</strong>
+    Tell us which step and what you see, and we will get it connected with you.
+    <a href={help} class="link">Ask us through the contact form</a>.
+    Never send a key, a token or a key file: we will never ask for one.
+  </p>
+
+  <h2>What you will have at the end</h2>
+  <p>
+    An MCP server is a small connector that lets an AI assistant call a platform for you. You install
+    one per platform and sign it in once, and {tool} asks before each call. Then you can ask, for
+    example, which campaigns spent more than last week while installs fell, and get the answer from
+    Google Ads and GA4 together.
+  </p>
+  <div class="prose__scroll guide-table">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Platform and server</th>
+          <th scope="col">How it signs in</th>
+          <th scope="col">Can it change things?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Google Ads<br /><code>google-ads-mcp</code> · Google</td>
+          <td>Your Google sign-in; API access belongs to your Cloud project</td>
+          <td>Only assets and labels, after asking you to confirm. “Keep it read-only” switches those tools off.</td>
+        </tr>
+        <tr>
+          <td>Google Analytics 4<br /><code>analytics-mcp</code> · Google</td>
+          <td>A service account with Viewer access</td>
+          <td>No. Its write tools stay off unless you switch them on, and Viewer access cannot write anyway.</td>
+        </tr>
+        <tr>
+          <td>AdMob<br /><code>admob-mcp-server</code> · open source</td>
+          <td>One browser sign-in through your own OAuth client</td>
+          <td>No. It asks for read access only.</td>
+        </tr>
+        <tr>
+          <td>Google Play Console<br /><code>google-play-developer-mcp</code> · open source</td>
+          <td>A service account invited into Play Console</td>
+          <td><strong>Yes.</strong> It can publish releases. The view-only permission in section 4 stops it.</td>
+        </tr>
+        <tr>
+          <td>RevenueCat<br />Hosted by RevenueCat</td>
+          <td>{isClaude ? 'Sign in from Claude' : isGemini ? 'Sign in from Gemini CLI or the Gemini app' : 'Sign in from Codex or ChatGPT'}</td>
+          <td><strong>Yes.</strong> It can edit products and grant access. “Keep it read-only” limits it.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  {
+    g.chatgpt && (
+      <p>
+        Codex runs on your computer, so it reaches all five. The ChatGPT app connects only to servers
+        on the internet, by address, so of these five it can use RevenueCat; the section on the ChatGPT
+        app below shows how.
+      </p>
+    )
+  }
+  {
+    g.geminiApp && (
+      <p>
+        Gemini CLI runs on your computer, so it reaches all five. The Gemini app in the browser connects
+        only to servers on the internet, so of these five it can use RevenueCat; the section on the
+        Gemini app below shows how.
+      </p>
+    )
+  }
+  <p>Meta and TikTok are not covered yet.</p>
+
+  <h2>Before you start</h2>
+  <p>Install four things, in this order:</p>
+  <ul>
+    <li>
+      <strong>Node.js {isGemini ? '20' : '18'} or newer</strong> from nodejs.org. Check with
+      <code>node --version</code>. It runs {isGemini ? 'Gemini CLI and ' : ''}the AdMob and Play servers.
+    </li>
+    <li>
+      {
+        isClaude ? (
+          <Fragment><strong>Claude Code or Claude desktop.</strong> The commands below are for Claude Code; Claude desktop takes the same servers in its config file (see “The config behind it”).</Fragment>
+        ) : isGemini ? (
+          <Fragment><strong>Gemini CLI:</strong> <code>npm install -g @google/gemini-cli</code>, then run <code>gemini</code> once and sign in. Since June 2026 Gemini CLI works with a paid Gemini API key or a Gemini Code Assist Standard or Enterprise licence; Google moved Google AI Pro, Ultra and free users to Antigravity CLI, which this guide does not cover.</Fragment>
+        ) : (
+          <Fragment><strong>The Codex CLI:</strong> <code>npm install -g @openai/codex</code>, then run <code>codex</code> and choose Sign in with ChatGPT. Install it even if you use the Codex app: every step below uses its commands, and the app reads the same settings.</Fragment>
+        )
+      }
+    </li>
+    <li><strong>Python 3.10 or newer, and pipx</strong> (python.org, then pipx.pypa.io). They run the Google Ads and GA4 servers.</li>
+    <li><strong>The Google Cloud CLI</strong>, the <code>gcloud</code> command (cloud.google.com/sdk). Used once, for the Google Ads sign-in.</li>
+  </ul>
+  <p>
+    On Windows, PowerShell may refuse to run <code>npm</code>, <code>npx</code> or <code>gcloud</code> with
+    “running scripts is disabled on this system”. Allow scripts you install yourself, once:
+  </p>
+  <pre class="guide-code"><code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code></pre>
+  <p>
+    Then create one Google Cloud project at console.cloud.google.com. Every Google server below can
+    share it. Note its project ID: the commands call it <code>YOUR_PROJECT_ID</code>. In APIs and
+    Services, Library, turn on these six APIs:
+  </p>
+  <ul class="prose__chips">
+    <li><code>Google Ads API</code></li>
+    <li><code>Google Analytics Admin API</code></li>
+    <li><code>Google Analytics Data API</code></li>
+    <li><code>AdMob API</code></li>
+    <li><code>Google Play Android Developer API</code></li>
+    <li><code>Google Play Developer Reporting API</code></li>
+  </ul>
+  <p>
+    Last, make three folders in your home folder. Each server looks for its files in its own folder,
+    so the names must be exact.
+  </p>
+  <p class="guide-os">Windows, in PowerShell</p>
+  <pre class="guide-code"><code>mkdir $HOME\.admob-mcp, $HOME\.google-mcp, $HOME\.google-play-developer-mcp</code></pre>
+  <p class="guide-os">macOS, in Terminal</p>
+  <pre class="guide-code"><code>mkdir ~/.admob-mcp ~/.google-mcp ~/.google-play-developer-mcp</code></pre>
+  <p>Never put these folders inside a code repository or a folder that syncs to the cloud.</p>
+  {
+    isGemini && (
+      <p>
+        Every server goes into one file, <code>settings.json</code> in the <code>.gemini</code> folder in your
+        home folder, which Gemini CLI created when you signed in. Each section below gives you one entry
+        for it, and “The config behind it” shows where they go. Close Gemini CLI and back the file up
+        before you edit it.
+      </p>
+    )
+  }
+
+  <aside class="guide-help">
+    <p>Stuck on the set-up? Tell us the step and what you see on screen.</p>
+    <a href={help} class="guide-help__go">Ask us</a>
+  </aside>
+
+  <h2>Where every file lives</h2>
+  <p>
+    Google downloads files with long random names, such as <code>client_secret_1234….json</code>.
+    Rename each one to the name below as you move it in. Files marked “created” appear by themselves
+    when you sign in.
+  </p>
+  <pre class="guide-code"><code>{`Your home folder (Windows: C:\\Users\\YOU   macOS: /Users/YOU)
+
+.google-mcp/
+    oauth_client.json        you add   the OAuth client for the Google Ads sign-in
+    service-account.json     you add   the GA4 service account key
+.admob-mcp/
+    oauth_client.json        you add   the same OAuth client, copied
+    token.json               created   by the AdMob sign-in
+.google-play-developer-mcp/
+    service-account.json     you add   the Google Play service account key
+    accounts.json            created   by the “Point it at your key” step; a path, no secret
+gcloud credentials           created   by the Google Ads sign-in
+    Windows: AppData\\Roaming\\gcloud\\application_default_credentials.json
+    macOS:   .config/gcloud/application_default_credentials.json
+${g.configFile.mac.padEnd(29)}${isGemini ? 'you edit' : 'created '}  ${g.configFile.what}`}</code></pre>
+  <p>
+    The steps below use three paths as placeholders. Replace each with the full path on your computer.
+    {isGemini || isClaude ? (
+      <Fragment>In a JSON file, keep the double quotes and write every backslash twice: <code>C:\\Users\\YOU\\…</code>. In a command, keep the double quotes and write the path as it is.</Fragment>
+    ) : (
+      <Fragment>In a command, keep the double quotes; in config.toml, use single quotes. Either way, write the path as it is.</Fragment>
+    )}
+    {' '}<code>YOUR_PROJECT_ID</code> is your Cloud project ID and <code>1234567890</code> your Google Ads
+    manager account ID.
+  </p>
+  <div class="prose__scroll guide-table">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Placeholder</th>
+          <th scope="col">What it is, and where it usually is</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          PATHS.map((p) => (
+            <tr>
+              <td><code>{p.key}</code></td>
+              <td>
+                {p.what}
+                <br />
+                Windows: <code>{p.win}</code>
+                <br />
+                macOS: <code>{p.mac}</code>
+              </td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <h2>1. Google Ads</h2>
+  <p>
+    Google's own Google Ads server. Its reporting tools only read. It also has four tools that create
+    assets and manage labels, which ask you to confirm first; “Keep it read-only” switches them off.
+  </p>
+  <ol class="guide-steps">
+    <li>
+      <p>
+        <strong>Get API access for your Cloud project.</strong> Google retired developer tokens on
+        9 September 2026: API access now belongs to the Cloud project. Turning on the Google Ads API
+        gives the project test access, which works only on test accounts. To read your real accounts,
+        open the Google Ads API overview page in the Cloud console, expand “Upgrade access level” and
+        apply for Explorer access.
+      </p>
+    </li>
+    <li>
+      <p>
+        <strong>Make an OAuth client.</strong> In the Cloud console, Google Auth Platform: set up the
+        consent screen (External, and add your own email as a test user), then Clients, Create client,
+        type Desktop app. Download the file and save it as <code>.google-mcp/oauth_client.json</code>.
+      </p>
+      <p>
+        While the consent screen is in Testing, Google ends the sign-in after 7 days. To avoid signing in
+        again every week, publish it (Audience, Publish app). Because the client is your own and not
+        verified by Google, the sign-in page then warns that the app is unverified: choose Advanced and
+        continue.
+      </p>
+    </li>
+    <li>
+      <p><strong>Sign in once</strong> with the Google account that can see your Ads accounts:</p>
+      <pre class="guide-code"><code>gcloud auth application-default login --scopes=https://www.googleapis.com/auth/adwords,https://www.googleapis.com/auth/cloud-platform --client-id-file="$HOME/.google-mcp/oauth_client.json"</code></pre>
+      <p>A browser opens. When it finishes, it prints where it saved the sign-in: that is <code>ADC_FILE</code>.</p>
+    </li>
+    <li>
+      <p><strong>Install the server.</strong></p>
+      <pre class="guide-code"><code>pipx install google-ads-mcp</code></pre>
+    </li>
+    <li>
+      <p>
+        <strong>Add it to {tool}.</strong> The login customer ID is the 10-digit ID of the manager
+        account you reach your clients through, digits only. If you have no manager account, leave that
+        line out.
+      </p>
+      <pre class="guide-code"><code>{g.s.ads}</code></pre>
+      {isGemini && <p>Add it inside <code>"mcpServers"</code> in <code>settings.json</code>, as shown in “The config behind it” below: entries are separated by commas.</p>}
+    </li>
+    <li>
+      <p><strong>Test it.</strong> {g.restart} Ask: “List the Google Ads accounts I can access.”</p>
+    </li>
+  </ol>
+
+  <h2>2. Google Analytics 4</h2>
+  <p>Google's own GA4 server, signed in with a service account.</p>
+  <ol class="guide-steps">
+    <li>
+      <p>
+        <strong>Create a service account.</strong> Cloud console, IAM and Admin, Service accounts,
+        Create. It needs no project roles. Open it, Keys, Add key, JSON. Save the file as
+        <code>.google-mcp/service-account.json</code> and copy the account's email address (it ends in
+        <code>iam.gserviceaccount.com</code>).
+      </p>
+    </li>
+    <li>
+      <p>
+        <strong>Give it Viewer access in GA4.</strong> GA4, Admin, Property access management, the plus
+        button, paste the email, role Viewer. Repeat for each property the assistant should read.
+      </p>
+    </li>
+    <li>
+      <p><strong>Install it and add it.</strong></p>
+      <pre class="guide-code"><code>pipx install analytics-mcp</code></pre>
+      <pre class="guide-code"><code>{g.s.ga4}</code></pre>
+    </li>
+    <li>
+      <p><strong>Test it.</strong> {g.restart} Ask: “Show my GA4 account summaries.”</p>
+    </li>
+  </ol>
+  <p>
+    Why a service account and not your own sign-in: a Google sign-in made for other tools often lacks
+    the Analytics read permission, and GA4 then refuses with a scope error. The service account can see
+    only the properties you add it to. The server also has tools that change GA4 settings; they stay
+    off unless <code>ANALYTICS_MCP_ALLOW_WRITE</code> is set, so do not set it.
+  </p>
+
+  <aside class="guide-help">
+    <p>Stuck on Google Ads or GA4? Tell us the step and the error, copied as text.</p>
+    <a href={help} class="guide-help__go">Ask us</a>
+  </aside>
+
+  <h2>3. AdMob</h2>
+  <p>An open-source AdMob server. Its sign-in asks for read access only, so it cannot change anything.</p>
+  <ol class="guide-steps">
+    <li>
+      <p>
+        <strong>Add the OAuth client.</strong> Copy the Desktop client file from section 1, step 2, to
+        <code>.admob-mcp/oauth_client.json</code>.
+      </p>
+    </li>
+    <li>
+      <p>
+        <strong>Sign in once</strong> with the Google account that owns the AdMob account, and wait for
+        “Setup complete”:
+      </p>
+      <pre class="guide-code"><code>npx admob-mcp-server auth</code></pre>
+    </li>
+    <li>
+      <p><strong>Add it to {tool}.</strong></p>
+      <p class="guide-os">Windows</p>
+      <pre class="guide-code"><code>{g.s.admobWin}</code></pre>
+      <p class="guide-os">macOS</p>
+      <pre class="guide-code"><code>{g.s.admobMac}</code></pre>
+    </li>
+    <li>
+      <p><strong>Test it.</strong> {g.restart} Ask: “List my AdMob apps and ad units.”</p>
+    </li>
+  </ol>
+  <p class="prose__note">
+    <strong>The trap we hit</strong>
+    AdMob has two reports. The network report counts only AdMob's own demand; the mediation report also
+    counts the other networks in your mediation groups. Ask for the mediation report when you want total
+    ad revenue, or the total will look too low.
+  </p>
+
+  <h2>4. Google Play Console</h2>
+  <p>An open-source Play Console server. It can change your store listing and publish releases, so set it up with care.</p>
+  <ol class="guide-steps">
+    <li>
+      <p>
+        <strong>Create a second service account</strong>, just for Play, the same way as for GA4. Save
+        its key as <code>.google-play-developer-mcp/service-account.json</code>. Keeping it separate
+        means you can remove Play access without touching GA4.
+      </p>
+    </li>
+    <li>
+      <p>
+        <strong>Invite it into Play Console.</strong> Users and permissions, Invite new user, paste the
+        service account's email. To read, give it the view permissions (app information and financial
+        data) and no release, store listing or pricing permission. Play can take up to 24 hours to
+        accept it; a “permission denied” error in that time is normal.
+      </p>
+    </li>
+    <li>
+      <p><strong>Install it and add it.</strong></p>
+      <pre class="guide-code"><code>npm install -g google-play-developer-mcp</code></pre>
+      <p class="guide-os">Windows</p>
+      <pre class="guide-code"><code>{g.s.playWin}</code></pre>
+      <p class="guide-os">macOS</p>
+      <pre class="guide-code"><code>{g.s.playMac}</code></pre>
+      {isGemini && <p>The tool list in this entry is the read-only lock: see “Keep it read-only”. It includes <code>accounts_add</code>, which only writes the server's own account file, for the next step.</p>}
+      {g.chatgpt && <p>The allow list in “Keep it read-only” is the lock for this server. It includes <code>accounts_add</code>, which only writes the server's own account file, for the next step.</p>}
+    </li>
+    <li>
+      <p><strong>Point it at your key.</strong> {g.restart} Ask:</p>
+      <pre class="guide-code"><code>Add a Google Play account named my-company using the key file PLAY_KEY</code></pre>
+      <p>The server keeps only the account name and the path to the key.</p>
+    </li>
+    <li>
+      <p><strong>Test it.</strong> Ask: “Check the Play auth status, then list my apps.”</p>
+    </li>
+  </ol>
+  <p class="prose__note">
+    <strong>Some “get” tools are writes</strong>
+    Tools that read a store listing, app details or release tracks first open a draft edit in Play
+    Console, and opening an edit changes your account even if nothing is published. For read-only work,
+    stay with these:
+  </p>
+  <ul class="prose__chips">
+    {PLAY_READ_TOOLS.map((t) => <li><code>{t}</code></li>)}
+  </ul>
+
+  <aside class="guide-help">
+    <p>Stuck on AdMob or Google Play? Tell us the step and what you see.</p>
+    <a href={help} class="guide-help__go">Ask us</a>
+  </aside>
+
+  <h2>5. RevenueCat</h2>
+  <p>RevenueCat runs its own server online, so there is nothing to install.</p>
+  <ol class="guide-steps">
+    <li>
+      <p><strong>Add it.</strong></p>
+      <pre class="guide-code"><code>{g.s.rc}</code></pre>
+    </li>
+    <li>
+      <p><strong>Sign in.</strong> {g.s.rcSignIn}</p>
+    </li>
+    <li>
+      <p><strong>Test it.</strong> Ask: “List my RevenueCat projects and show this month's overview metrics.”</p>
+    </li>
+  </ol>
+  <p>
+    This server can also create and archive products, change offerings and grant customers access.
+    {tool} asks before each call: read the tool name, and decline any call whose name does not start
+    with get or list. {isClaude ? 'The next section switches the riskiest ones off in Claude Code.' : 'The next section limits it to tools that read.'}
+  </p>
+
+  {
+    g.chatgpt && (
+      <Fragment>
+        <h2>The ChatGPT app</h2>
+        <p>
+          The ChatGPT app can add RevenueCat, and our own server, because both are online. In ChatGPT on
+          the web, open Plugins, choose the plus button, then Add custom MCP server. Name it, paste
+          <code>{RC_URL}</code> as the server address, choose OAuth, accept the warning and create it as
+          a plugin. Then sign in to RevenueCat when asked.
+        </p>
+        <p>
+          Full use of custom MCP servers is for ChatGPT Business, Enterprise and Edu; on Pro they can
+          read but not make changes. OpenAI does not list Plus or Free for custom MCP servers at the time
+          of writing: Plugins shows whether your plan has it. Nothing in this guide switches tools off in
+          the ChatGPT app, so decline any RevenueCat call whose name does not start with get or list. The
+          four Google servers run on your computer, which the ChatGPT app cannot reach: use Codex for those.
+        </p>
+      </Fragment>
+    )
+  }
+
+  {
+    g.geminiApp && (
+      <Fragment>
+        <h2>The Gemini app</h2>
+        <p>
+          The Gemini app can add RevenueCat, and our own server, because both are online. In the Gemini
+          app, open Settings, then Gemini Apps Developer Mode, and add an MCP server with the address
+          <code>{RC_URL}</code>. Sign in to RevenueCat when asked.
+        </p>
+        <p>
+          Google decides who can turn Developer Mode on, and the setting shows whether you can. Nothing in
+          this guide switches tools off in the Gemini app, so decline any RevenueCat call whose name does
+          not start with get or list. The four Google servers run on your computer, which the Gemini app
+          cannot reach: use Gemini CLI for those.
+        </p>
+      </Fragment>
+    )
+  }
+
+  <aside class="guide-help">
+    <p>Stuck on RevenueCat? Tell us the step and what you see.</p>
+    <a href={help} class="guide-help__go">Ask us</a>
+  </aside>
+
+  <h2>Keep it read-only</h2>
+  <p>{g.lockLead}</p>
+  {g.s.lock && <pre class="guide-code"><code>{g.s.lock}</code></pre>}
+  {
+    !isClaude && (
+      <p>
+        With these lists, {tool} sees three tools on Google Ads, the read-only Play tools named in section
+        4 plus <code>accounts_add</code>, and {READ_TOOLS.revenuecat.length} of RevenueCat's get and list tools. To let one more through, add
+        its name to the list.
+      </p>
+    )
+  }
+  {g.lockGap && <p>{g.lockGap}</p>}
+  <p>
+    The account is the other lock. GA4 has Viewer access and AdMob a read-only sign-in, so neither can
+    change anything whatever the tool. On Google Play, keep the service account on view permissions
+    only: Google then refuses every change.
+  </p>
+  <ul>
+    <li><strong>Keys stay in their folders.</strong> Never paste a key, a token or a key file's contents into a chat. {tool} needs only the path.</li>
+    <li><strong>One service account per platform.</strong> Removing one never breaks the others.</li>
+    <li><strong>Review access every few months.</strong> Remove service accounts nobody uses from GA4 and Play Console.</li>
+  </ul>
+
+  <h2>Check all five</h2>
+  {
+    isGemini ? (
+      <p>
+        Start <code>gemini</code> and type <code>/mcp</code>. Each server should show as connected, with its
+        tools listed. Then ask one question that uses them all:
+      </p>
+    ) : (
+      <Fragment>
+        <pre class="guide-code"><code>{g.s.check}</code></pre>
+        <p>All five should be listed. Then ask one question that uses them all:</p>
+      </Fragment>
+    )
+  }
+  <pre class="guide-code"><code>For yesterday, give me Google Ads spend and installs, GA4 first opens, AdMob mediation revenue, Play crash rate, and RevenueCat new trials, one line each. Read only; do not change anything.</code></pre>
+
+  <h2>The config behind it</h2>
+  <p>{g.configWhere}</p>
+  <pre class="guide-code"><code>{g.s.config}</code></pre>
+  {
+    !g.chatgpt && (
+      <p>
+        On Windows, the AdMob and Play entries start through <code>cmd</code>: use
+        {isGemini ? (
+          <Fragment> the Windows forms from sections 3 and 4.</Fragment>
+        ) : (
+          <Fragment> <code>"command": "cmd"</code> with <code>"args": ["/c", "npx", "-y", "admob-mcp-server"]</code> and <code>["/c", "google-play-developer-mcp"]</code>.</Fragment>
+        )}
+      </p>
+    )
+  }
+  <p>
+    If a server will not start because its command is not found, use the full path: pipx puts
+    <code>google-ads-mcp</code> and <code>analytics-mcp</code> in the <code>.local/bin</code> folder in
+    your home folder.
+  </p>
+
+  <h2>When something fails</h2>
+  <div class="prose__scroll guide-table">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">You see</th>
+          <th scope="col">Why</th>
+          <th scope="col">Fix</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          g.fails.map((f) => (
+            <tr>
+              <td>{f.see}</td>
+              <td>{f.why}</td>
+              <td>{f.fix}</td>
+            </tr>
+          ))
+        }
+        <tr>
+          <td>Google Ads works only for test accounts</td>
+          <td>The Cloud project has test access only</td>
+          <td>Apply for Explorer access on the Google Ads API page in the Cloud console</td>
+        </tr>
+        <tr>
+          <td>Google Ads: permission denied on a client account</td>
+          <td>The login customer ID is wrong</td>
+          <td>Use the manager account above the client: 10 digits, no dashes</td>
+        </tr>
+        <tr>
+          <td>GA4: insufficient scopes, or 403</td>
+          <td>The service account is not on the property</td>
+          <td>Add it as Viewer in Property access management</td>
+        </tr>
+        <tr>
+          <td>AdMob: no credentials found</td>
+          <td>The client file is misnamed, or the sign-in was never saved</td>
+          <td>Check <code>.admob-mcp/oauth_client.json</code> exactly, then run <code>npx admob-mcp-server auth</code> again</td>
+        </tr>
+        <tr>
+          <td>A key file is “not found”</td>
+          <td>Windows hid the extension, and the file is really <code>service-account.json.json</code></td>
+          <td>In File Explorer, turn on View, File name extensions, and rename it</td>
+        </tr>
+        <tr>
+          <td>The Google sign-in or AdMob stops working after a week, with <code>invalid_grant</code></td>
+          <td>The consent screen is still in Testing</td>
+          <td>Publish it (section 1, step 2), then sign in again</td>
+        </tr>
+        <tr>
+          <td>Windows: “running scripts is disabled on this system”</td>
+          <td>PowerShell's script policy</td>
+          <td>Run <code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code> once</td>
+        </tr>
+        <tr>
+          <td>Google Play: permission denied</td>
+          <td>Play has not accepted the invitation yet, or a permission is missing</td>
+          <td>Wait up to 24 hours; check its permissions in Play Console</td>
+        </tr>
+        <tr>
+          <td>RevenueCat asks you to sign in again</td>
+          <td>The sign-in expired</td>
+          <td>{g.rcAgain}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Still not connected? We will do it with you</h2>
+  <p>
+    Use the contact form and tell us three things: which assistant you use, the step you reached, and
+    the error you see, copied as text. We will reply with the fix, or arrange a short call to connect it
+    together. Never send a key, a token or a key file; we will never ask for one.
+  </p>
+  <p class="guide-cta">
+    <a href={help} class="btn-primary">Ask us to connect it</a>
+  </p>
+
+  <h2>Add the E2E Apps server too</h2>
+  <p>
+    Data is half the answer. Our own server adds payback maths, the attribution faults we find most often
+    and our audit checklists, so {tool} can judge what the five platforms return. It is free, needs no
+    sign-in, and is hosted online{g.chatgpt ? ', so it also works in the ChatGPT app' : ''}.
+  </p>
+  <pre class="guide-code"><code>{g.e2e}</code></pre>
+  <p>
+    More about it on <a href={`${base}/automation`} class="link">Automation</a>. The other guides:
+    {GUIDES.filter((o) => o.slug !== g.slug).map((o, i) => <Fragment>{i > 0 && ' and '}<a href={`${base}/automation/guides/${o.slug}`} class="link">{o.name}</a></Fragment>)}.
+  </p>
+</Prose>
+
+<style is:global>
+  /* The assistant switcher: three links, the current one filled. */
+  .guide-switch {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+    width: fit-content;
+    max-width: 100%;
+    padding: var(--s2);
+    /* A pill on one row; a rounded box if it ever wraps to two. */
+    border-radius: 30px;
+    background: var(--color-surface);
+    box-shadow: inset 0 0 0 1px var(--color-line);
+  }
+
+  .guide-switch__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 var(--s6);
+    border-radius: 999px;
+    font-size: var(--t-body-sm);
+    font-weight: var(--fw-semibold);
+    color: var(--color-text-2);
+    text-decoration: none;
+    transition: color 160ms var(--ease-out-soft);
+  }
+
+  .guide-switch__link:hover {
+    color: var(--color-text);
+  }
+
+  .guide-switch__link.is-on {
+    background: var(--color-accent);
+    color: var(--color-ink);
+  }
+
+  /* All three on one row on a phone. */
+  @media (max-width: 480px) {
+    .guide-switch__link {
+      padding: 0 var(--s3);
+      font-size: var(--t-card-sm);
+    }
+  }
+
+  /* Code: commands and config. Long lines wrap inside the box. */
+  .prose__body .guide-code {
+    margin: 0;
+    padding: var(--s4) var(--s6);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-sunk);
+    box-shadow: inset 0 0 0 1px var(--color-line);
+    overflow-x: auto;
+  }
+
+  .prose__body .guide-code code {
+    display: block;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    font-size: var(--t-mono-sm);
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  /* "Windows" / "macOS" above a pair of commands. */
+  .prose__body .guide-os {
+    margin-bottom: calc(-1 * var(--s3));
+    font-family: var(--font-mono);
+    font-size: var(--t-mono-2xs);
+    letter-spacing: var(--ls-label);
+    text-transform: uppercase;
+    color: var(--color-text-3);
+  }
+
+  /* Numbered steps. The items are grids (for even spacing), and a grid item
+     draws no list marker, so the number is a counter in a small ring. */
+  .prose__body .guide-steps {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s6);
+    margin: 0;
+    padding-left: 0;
+    list-style: none;
+    counter-reset: step;
+  }
+
+  .prose__body .guide-steps > li {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s3);
+    min-width: 0;
+    padding-left: 44px;
+    counter-increment: step;
+  }
+
+  .prose__body .guide-steps > li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1.5px solid var(--color-accent-text);
+    font-family: var(--font-mono);
+    font-size: var(--t-mono-2xs);
+    color: var(--color-accent-text);
+  }
+
+  /* The short help note between sections. */
+  .prose__body .guide-help {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s3) var(--s6);
+    padding: var(--s4) var(--s6);
+    border-radius: var(--radius-lg);
+    border: 1px dashed rgba(var(--rgb-accent), 0.7);
+    background: rgba(var(--rgb-accent), 0.07);
+    color: var(--color-text);
+  }
+
+  .prose__body .guide-help p {
+    min-width: 0;
+    flex: 1 1 280px;
+    margin: 0;
+    font-size: var(--t-body-sm);
+  }
+
+  .prose__body .guide-help__go {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: var(--fw-semibold);
+    color: var(--color-accent-text);
+  }
+
+  .prose__body .guide-help__go::after {
+    content: ' →';
+    white-space: pre;
+  }
+
+  .prose__body .guide-cta {
+    margin: 0;
+  }
+
+  /* Three-column tables: they fit the column on a wide screen and scroll in
+     their own box on a phone. A path may wrap; a tool name may not. */
+  .prose__body .guide-table table {
+    min-width: 560px;
+  }
+
+  @media (min-width: 700px) {
+    .prose__body .guide-table table {
+      min-width: 0;
+    }
+  }
+
+  .prose__body .guide-table td:last-child {
+    min-width: 0;
+  }
+
+  .prose__body .guide-table td code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+</style>
