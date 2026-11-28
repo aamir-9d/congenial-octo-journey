@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { SERVICES, UPDATED } from '../data/services';
+import { GUIDES, GUIDES_UPDATED_ISO } from '../data/mcp-guides';
 
 /**
  * Static pages plus every blog post.
@@ -34,6 +35,12 @@ const PAGES = [
     lastmod: UPDATED.iso,
   })),
   { path: '/automation', priority: '0.9', changefreq: 'monthly', lastmod: '2026-11-28' },
+  ...GUIDES.map((g) => ({
+    path: `/automation/guides/${g.slug}`,
+    priority: '0.7',
+    changefreq: 'monthly',
+    lastmod: GUIDES_UPDATED_ISO,
+  })),
   { path: '/payback-calculator', priority: '0.8', changefreq: 'monthly', lastmod: '2026-11-28' },
   { path: '/case-studies', priority: '0.8', changefreq: 'monthly', lastmod: '2026-11-28' },
   { path: '/mmp-audit-findings', priority: '0.8', changefreq: 'monthly', lastmod: '2026-11-28' },

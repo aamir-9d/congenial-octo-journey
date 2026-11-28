@@ -76,6 +76,9 @@ const cards = [
   { file: 'case-studies', label: 'Case studies', title: 'Mobile attribution case studies' },
   { file: 'automation', label: 'The E2E Apps MCP', title: "Your app's growth data, inside Claude and ChatGPT" },
   { file: 'services', label: 'Services', title: 'Mobile attribution services for subscription apps' },
+  { file: 'automation-guides-claude', label: 'Free set-up guide', title: 'Connect Claude to Google Ads, GA4, AdMob, Google Play and RevenueCat' },
+  { file: 'automation-guides-codex', label: 'Free set-up guide', title: 'Connect Codex to Google Ads, GA4, AdMob, Google Play and RevenueCat' },
+  { file: 'automation-guides-gemini', label: 'Free set-up guide', title: 'Connect Gemini to Google Ads, GA4, AdMob, Google Play and RevenueCat' },
 ];
 
 /* --- the card --------------------------------------------------------------- */

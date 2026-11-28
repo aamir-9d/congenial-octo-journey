@@ -33,9 +33,12 @@ interface Props {
   /** One line under the heading. */
   lead?: string;
   noindex?: boolean;
+  /** The breadcrumb trail after Home. Defaults to this page alone. */
+  trail?: { name: string; path: string }[];
 }
 
 const { title, description, path, heading, updated, lead, noindex = false } = Astro.props;
+const trail = Astro.props.trail ?? [{ name: heading, path }];
 
 const text = (html: string) =>
   html
@@ -69,7 +72,7 @@ const body = rendered.replace(/<h2(\s[^>]*)?>([\s\S]*?)<\/h2>/g, (_m, attrs: str
   <div class="page">
     <Nav />
     <main id="main">
-      {!noindex && <Breadcrumbs trail={[{ name: heading, path }]} />}
+      {!noindex && <Breadcrumbs trail={trail} />}
       <PageHero
         label={updated ? `Last updated ${updated}` : 'E2E Apps'}
         title={heading}
