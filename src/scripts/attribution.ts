@@ -24,10 +24,20 @@ const UTMS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_conte
 
 export type Attribution = Partial<Record<(typeof CLICK_IDS)[number], string>> &
   Partial<Record<(typeof UTMS)[number], string>> & {
+    /** First touch: written once, never changed. */
     first_seen?: string;
     landing_page?: string;
     referrer?: string;
+    /** This visit: rewritten each time a new visit starts (see VISIT_GAP_MS). */
+    visit_at?: string;
+    visit_landing?: string;
+    visit_referrer?: string;
+    /** Last page view, to tell a new visit from the next page of this one. */
+    active_at?: string;
   };
+
+/** A gap this long between page views starts a new visit (GA4 uses the same). */
+const VISIT_GAP_MS = 30 * 60 * 1000;
 
 function readCookie(name: string): string | null {
   const match = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)'));
@@ -59,34 +69,52 @@ export function getAttribution(): Attribution {
  * A fresh click ID overwrites the stored one — the most recent click is the
  * one that gets the credit. First-touch context (when we first saw them, where
  * they landed, who referred them) is written once and then left alone.
+ *
+ * "This visit" (visit_at, visit_landing, visit_referrer) is rewritten when a
+ * new visit starts: after 30 minutes without a page view, or on arrival from
+ * another site or with a click ID or campaign tag on the link. So an enquiry
+ * carries both how the person first found us and how they came back.
  */
 export function captureAttribution(): Attribution {
   const params = new URLSearchParams(location.search);
   const stored = getAttribution();
   const next: Attribution = { ...stored };
-  let changed = false;
+  let tagged = false;
 
   for (const key of [...CLICK_IDS, ...UTMS]) {
     const value = params.get(key);
     if (value && value !== next[key]) {
       next[key] = value.slice(0, 512);
-      changed = true;
+      tagged = true;
     }
   }
 
   const agreed = /(?:^|; )e2e_consent=[^;]*analytics_storage%22%3A%22granted/.test(document.cookie);
-  if (!next.first_seen && !changed && !agreed) return next;
+  if (!next.first_seen && !tagged && !agreed) return next;
+
+  const now = new Date();
+  const iso = now.toISOString();
+  const page = location.pathname + location.search;
+  // Only an external referrer tells us anything.
+  const ref = document.referrer;
+  const external = ref && !ref.startsWith(location.origin) ? ref.slice(0, 512) : '';
 
   if (!next.first_seen) {
-    next.first_seen = new Date().toISOString();
-    next.landing_page = location.pathname + location.search;
-    // Only an external referrer tells us anything.
-    const ref = document.referrer;
-    next.referrer = ref && !ref.startsWith(location.origin) ? ref.slice(0, 512) : '';
-    changed = true;
+    next.first_seen = iso;
+    next.landing_page = page;
+    next.referrer = external;
   }
 
-  if (changed) writeCookie(COOKIE, JSON.stringify(next), MAX_AGE_DAYS);
+  const last = next.active_at ? Date.parse(next.active_at) : NaN;
+  const idle = !Number.isFinite(last) || now.getTime() - last > VISIT_GAP_MS;
+  if (!next.visit_at || idle || tagged || external) {
+    next.visit_at = iso;
+    next.visit_landing = page;
+    next.visit_referrer = external;
+  }
+  next.active_at = iso;
+
+  writeCookie(COOKIE, JSON.stringify(next), MAX_AGE_DAYS);
   return next;
 }
 
