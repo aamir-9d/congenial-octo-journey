@@ -464,7 +464,7 @@ test('/favicon.ico is a real icon file wrapping the PNG icons', { skip }, () => 
 test('/llms.txt names the business, links only pages that exist, and shows no audit count', { skip }, () => {
   const txt = read('llms.txt').replace(/\r\n/g, '\n');
   assert.match(txt, /^# E2E Apps\n/);
-  assert.match(txt, /hello@e2eapp\.com/);
+  assert.match(txt, /info@e2eapp\.com/);
   const links = [...txt.matchAll(/\]\((https:\/\/e2eapp\.com[^)]*)\)/g)].map((m) => m[1]!);
   assert.ok(links.length >= 12, 'too few pages listed');
   const sitemap = read('sitemap.xml');

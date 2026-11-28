@@ -36,5 +36,5 @@ E2E Apps is two specialists: one owns the growth loop, the second owns the infra
 
 ## Contact
 
-- Email: hello@e2eapp.com
+- Email: info@e2eapp.com
 - Free first look: send your app's store link through the form at https://e2eapp.com/#contact and get a written reply with three measurement checks.

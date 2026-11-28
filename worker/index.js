@@ -138,7 +138,7 @@ async function sendEmail(env, clean, attribution, meta) {
     },
     body: JSON.stringify({
       from: env.RESEND_FROM || 'forms@send.e2eapp.com',
-      to: [env.RESEND_TO || 'hello@e2eapp.com'],
+      to: [env.RESEND_TO || 'info@e2eapp.com'],
       reply_to: clean.email,
       subject: `${clean.name} — ${clean.spend}`,
       html,

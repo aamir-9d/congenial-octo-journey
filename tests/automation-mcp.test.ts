@@ -333,7 +333,7 @@ test('/mcp/privacy and /mcp/terms exist, say what is true, and are findable', { 
     // What both pages must say, because it is what the server does.
     assert.match(words, /six read-only method tools and four saved prompts/i);
     assert.match(words, /no account and no sign-in/);
-    assert.match(words, /hello@e2eapp\.com/);
+    assert.match(words, /info@e2eapp\.com/);
     assert.match(words, /will be updated before/, `/mcp/${name} does not promise an update before account connection opens`);
     assert.doesNotMatch(src, /href="https?:\/\/mcp\.e2eapp\.com/, `/mcp/${name} links the server address`);
   }

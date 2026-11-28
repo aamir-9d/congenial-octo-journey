@@ -104,7 +104,7 @@ npx wrangler secret put RESEND_API_KEY     # paste when prompted
 Also set the addresses in `worker/wrangler.toml` (these are not secrets):
 
 ```toml
-RESEND_TO   = "hello@e2eapp.com"
+RESEND_TO   = "info@e2eapp.com"
 RESEND_FROM = "forms@send.e2eapp.com"
 ```
 
