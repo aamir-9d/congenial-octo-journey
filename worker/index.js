@@ -112,11 +112,107 @@ async function sha256(value) {
 const esc = (s) =>
   String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
+/* The attribution block, in words. The browser sends first touch (first_seen,
+   landing_page, referrer), this visit (visit_at, visit_landing,
+   visit_referrer), and any click IDs and campaign tags; see
+   src/scripts/attribution.ts. Unknown keys are ignored. */
+const SITE = 'https://e2eapp.com';
+const CLICK_LABEL = {
+  gclid: 'Google Ads click (gclid)',
+  gbraid: 'Google Ads click, iOS app (gbraid)',
+  wbraid: 'Google Ads click, iOS web (wbraid)',
+  fbclid: 'Meta ad click (fbclid)',
+  li_fat_id: 'LinkedIn ad click (li_fat_id)',
+  ttclid: 'TikTok ad click (ttclid)',
+};
+const UTM_LABEL = {
+  utm_source: 'Source',
+  utm_medium: 'Medium',
+  utm_campaign: 'Campaign',
+  utm_term: 'Term',
+  utm_content: 'Content',
+};
+
+function when(iso) {
+  const d = new Date(typeof iso === 'string' ? iso : '');
+  if (Number.isNaN(d.getTime())) return '';
+  return (
+    d.toLocaleString('en-GB', {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+      timeZone: 'UTC',
+    }) + ' UTC'
+  );
+}
+
+function pageLink(path) {
+  if (typeof path !== 'string' || !path.startsWith('/')) return '—';
+  const url = SITE + path;
+  return `<a href="${esc(url)}">${esc(url)}</a>`;
+}
+
+function cameFrom(ref) {
+  if (typeof ref !== 'string' || !ref) return 'No referring page (typed in, a bookmark, an app or an email)';
+  return /^https?:\/\//.test(ref) ? `<a href="${esc(ref)}">${esc(ref)}</a>` : esc(ref);
+}
+
+const row = (label, value) =>
+  `<tr><td style="padding:3px 12px 3px 0;color:#5C6779;vertical-align:top;white-space:nowrap">${esc(label)}</td><td style="padding:3px 0">${value}</td></tr>`;
+
+function attributionHtml(a) {
+  const parts = [];
+
+  if (a.first_seen) {
+    parts.push(
+      `<p style="margin:12px 0 4px"><strong>First visit</strong></p><table style="border-collapse:collapse">` +
+        row('When', esc(when(a.first_seen))) +
+        row('Landed on', pageLink(a.landing_page)) +
+        row('Came from', cameFrom(a.referrer)) +
+        `</table>`,
+    );
+  }
+
+  if (a.visit_at && a.visit_at !== a.first_seen) {
+    parts.push(
+      `<p style="margin:12px 0 4px"><strong>This visit</strong> (the one that ended in this enquiry)</p><table style="border-collapse:collapse">` +
+        row('Started', esc(when(a.visit_at))) +
+        row('Landed on', pageLink(a.visit_landing)) +
+        row('Came from', cameFrom(a.visit_referrer)) +
+        `</table>`,
+    );
+  } else if (a.first_seen && a.visit_at === a.first_seen) {
+    parts.push(`<p style="margin:8px 0">This enquiry came in the same visit as the first one.</p>`);
+  }
+
+  const tags = Object.keys(UTM_LABEL)
+    .filter((k) => typeof a[k] === 'string' && a[k])
+    .map((k) => row(UTM_LABEL[k], esc(a[k])));
+  const clicks = Object.keys(CLICK_LABEL)
+    .filter((k) => typeof a[k] === 'string' && a[k])
+    .map((k) => row(CLICK_LABEL[k], `<code>${esc(a[k])}</code>`));
+
+  if (tags.length || clicks.length) {
+    parts.push(
+      `<p style="margin:12px 0 4px"><strong>Campaign and ad clicks</strong> (the most recent of each)</p><table style="border-collapse:collapse">` +
+        tags.join('') +
+        clicks.join('') +
+        `</table>`,
+    );
+  } else {
+    parts.push(`<p style="margin:8px 0">No ad click or campaign tag: direct, organic or referral.</p>`);
+  }
+
+  if (!a.first_seen && !tags.length && !clicks.length) {
+    return `<p>Not recorded: the visitor did not accept analytics cookies and came without a campaign link.</p>`;
+  }
+  return parts.join('');
+}
+
 async function sendEmail(env, clean, attribution, meta) {
-  const clicks = Object.entries(attribution)
-    .filter(([, v]) => v)
-    .map(([k, v]) => `<tr><td><code>${esc(k)}</code></td><td>${esc(v)}</td></tr>`)
-    .join('');
 
   const html = `
 <h2>${esc(clean.name)} — ${esc(clean.spend)}</h2>
@@ -125,9 +221,9 @@ async function sendEmail(env, clean, attribution, meta) {
 <strong>Heard about us:</strong> ${clean.heard ? esc(clean.heard) : 'not answered'}</p>
 <h3>Message</h3>
 <p style="white-space:pre-wrap">${esc(clean.message)}</p>
-<h3>Attribution</h3>
-<table cellpadding="4" style="border-collapse:collapse">${clicks || '<tr><td colspan="2">No click identifiers — direct or organic.</td></tr>'}</table>
-<p style="color:#5C6779;font-size:12px">Page ${esc(meta.page)} · ${esc(meta.country)} · ${esc(meta.receivedAt)}</p>
+<h3>How they found us</h3>
+${attributionHtml(attribution)}
+<p style="color:#5C6779;font-size:12px;margin-top:16px">Sent from ${pageLink(meta.page)} · country ${esc(meta.country)} · ${esc(when(meta.receivedAt))}</p>
 `.trim();
 
   const res = await fetch('https://api.resend.com/emails', {
