@@ -18,7 +18,7 @@ Everything in the ad account looks fine, because the cause is not in the ad acco
 
 ## Stores score your app, and the score gates inventory
 
-App store platforms maintain a quality assessment of every app, and that assessment governs eligibility to serve on the store's own high-value ad surfaces. Fall below a threshold and those surfaces close. The campaign keeps running; it just has far less inventory to buy, and if the store surfaces were where it was winning, it effectively stops.
+Google Play maintains a quality assessment of every app, and that assessment governs eligibility to serve on the store's own high-value ad surfaces: [Google Ads' help](https://support.google.com/google-ads/answer/12265334) says technical stability issues may disqualify an app from premium Play Store inventory. Fall below a threshold and those surfaces close. The campaign keeps running; it just has far less inventory to buy, and if the store surfaces were where it was winning, it effectively stops.
 
 What goes into the score is not mysterious, and it is mostly not about your advertising:
 

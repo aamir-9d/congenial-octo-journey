@@ -262,6 +262,7 @@ export const SERVICES: Service[] = [
     ],
     ask: 'Find out what your app sends before the prompt is answered.',
     related: ['skan-adattributionkit-setup', 'subscription-revenue-tracking', 'mobile-attribution-audit'],
+    post: { href: '/blog/consent-granted-install-without-idfa', label: 'Why an install arrives without the advertising ID' },
   },
   {
     slug: 'event-tracking-plan',

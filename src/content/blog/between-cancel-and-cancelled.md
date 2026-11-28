@@ -16,7 +16,7 @@ It is not terminal. There is a sequence of steps between the tap and the entitle
 
 ## The steps, in order
 
-**Before the tap: Subscription Benefits.** A list of what the subscriber is about to lose, surfaced at the moment they are considering losing it. Google Play reports **up to a 2% decrease in voluntary churn** in A/B tests comparing developers who added benefits against those who did not — their figure, their test, and "up to" is doing real work in that sentence. Since Q1 2025 the benefits you configure also appear during cart abandonment, in the cancellation flow, in the Subscriptions Centre and in notification emails, which means the setup work is done once and reused across surfaces you do not control.
+**Before the tap: Subscription Benefits.** A list of what the subscriber is about to lose, surfaced at the moment they are considering losing it. Google Play reports that this visibility has [**reduced voluntary churn by 2%**](https://android-developers.googleblog.com/2025/06/top-announcements-to-know-from-google-play-google-io-25.html) — their figure, across their developers, not a promise for any one app. Since 2025 the benefits you configure also appear during cart abandonment, in the cancellation flow, in the Subscriptions Centre and in notification emails, which means the setup work is done once and reused across surfaces you do not control.
 
 **At the tap: alternatives to cancelling outright.**
 

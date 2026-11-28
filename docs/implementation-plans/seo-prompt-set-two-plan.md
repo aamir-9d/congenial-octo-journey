@@ -1,6 +1,6 @@
 # A second set of thirteen SEO prompts: what to use, and how
 
-**Status: reviewed 28 November 2026. Phase A in progress on branch `seo-prompt-set-two`. Phases B to D not started.**
+**Status: reviewed 28 November 2026. Phase A audit written (`docs/seo-prompt-set-two-phase-a.md`); its P1 items 1, 4, 9 and 10 applied on branch `seo-prompt-set-two`, with the first new post (ATT). A link-earning plan is drafted privately. Other audit items await the owner; phases B to D not started.**
 
 ## Context
 

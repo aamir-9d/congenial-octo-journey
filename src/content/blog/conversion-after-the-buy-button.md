@@ -44,7 +44,7 @@ Historically, seeing your own purchase flow in another country required a VPN, a
 
 The reason to care is not thoroughness for its own sake. It is that country-level conversion differences are usually the largest unexplained variance in a subscription funnel, and they are attributed to "that market just converts badly" because nobody has looked. Sometimes that is true. Sometimes the flow does not work there.
 
-Our [PDF scanner case study](the-dialog-between-the-trial-button-and-the-trial) is a version of this: install-to-trial varied from 0.3% to 1.3% across countries before the fix, and the cause turned out to be a dialog nobody had walked past. Country-level variance is a signal to go and look, not a fact about the country.
+Our [PDF scanner case study](/blog/the-dialog-between-the-trial-button-and-the-trial) is a version of this: install-to-trial varied from 0.3% to 1.3% across countries before the fix, and the cause turned out to be a dialog nobody had walked past. Country-level variance is a signal to go and look, not a fact about the country.
 
 ## Recovering the buyers who hesitate
 

@@ -228,3 +228,15 @@ test('every post closes on a call to action tailored to it', () => {
     }
   }
 });
+
+test('links inside posts are absolute or root-relative', () => {
+  // A bare slug such as `(some-post)` resolves against the current URL. Every
+  // page is also served with a trailing slash, and from there the link points
+  // one level too deep and 404s. Found in the November 2026 audit.
+  for (const file of sources) {
+    const body = fs.readFileSync(path.join(CONTENT, file), 'utf8').split(/^---\s*$/m).slice(2).join('---');
+    // Links only: an image (`![alt](./images/x.png)`) is resolved by the build.
+    const bad = [...body.matchAll(/(?<!!)\[[^\]]*\]\(([^)\s]+)\)/g)].map((m) => m[1]!).filter((href) => !/^(https?:|mailto:|\/|#)/.test(href));
+    assert.deepEqual(bad, [], `${file}: relative links ${bad.join(', ')}`);
+  }
+});

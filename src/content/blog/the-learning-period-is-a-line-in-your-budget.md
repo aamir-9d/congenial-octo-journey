@@ -67,7 +67,7 @@ Bid and budget are not dials that adjust output smoothly. They determine which a
 
 Raise the bid substantially and a whole tier of inventory opens up — more expensive placements, different surfaces, different audiences. Lower it substantially and that tier closes. Either way the campaign is now buying from a different distribution than the one it learned on, and its predictions are calibrated to the old one. It has to relearn.
 
-The rule of thumb that follows is a change of **no more than about 20 per cent** at a time. Past that, expect the calibration to restart, and expect roughly **100 conversions under the new settings** before the system is confident again.
+The rule of thumb that follows is a change of **no more than about 20 per cent** at a time, the line [Google's own guidance](https://support.google.com/google-ads/answer/9176652) draws for budget and target changes. Past that, expect the calibration to restart, and expect roughly **100 conversions under the new settings** before the system is confident again.
 
 This is a guideline rather than a law, and it has an honest exception. If you are running a two-week promotion and need budget up 60 per cent tomorrow, take the instability — the promotion is worth more than the calibration. What you should not do is make a change that size *because performance looked bad on Tuesday*, which is the version that happens by accident.
 
@@ -83,7 +83,7 @@ The practical consequence: if a campaign is struggling to spend, the answer is u
 
 **Not spending, or not scaling.** Usually the target is too restrictive, the creative set is too thin to qualify for much inventory, or the geography is too narrow. Loosen the target gradually; fill the missing asset slots before concluding the target is the issue.
 
-**Spend dropped suddenly.** Check the change log first. A top-performing asset paused, a target moved more than a fifth, or a policy disapproval will each do this. If a large change was made recently, the campaign is relearning — the correct action is to make no further changes and let it run three to seven days.
+**Spend dropped suddenly.** Check the change log first. A top-performing asset paused, a target moved more than a fifth, or a policy disapproval will each do this; so can [a drop in the app's store quality score](/blog/app-quality-is-an-ad-serving-gate), which no change log shows. If a large change was made recently, the campaign is relearning — the correct action is to make no further changes and let it run three to seven days.
 
 **Hitting volume but missing the return target.** Check conversion lag before touching anything. Subscription and purchase events arrive days after the install, so a recent window is always incomplete and always looks worse than it will. Segment by days-to-conversion and let the window mature. Reacting to incomplete data is the most common way an account talks itself into a change it did not need.
 
