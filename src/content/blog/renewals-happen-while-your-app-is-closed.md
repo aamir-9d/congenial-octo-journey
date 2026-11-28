@@ -83,7 +83,7 @@ The reported results:
 - Grace period and on-hold users: **40% of accounts reactivated, against 15% before RTDN**, with some users reactivating up to three weeks later.
 - Cancelled users: **20% re-subscribing, against 3% earlier**.
 
-Those are Truecaller's numbers on Truecaller's product, published by Google, and they should be read as an existence proof rather than a benchmark. The transferable part is the diagnosis: a 50% two-month cancellation rate looked like a product problem and turned out to be substantially a communication and payments problem. They could only tell the difference once the states were separated.
+Those are Truecaller's numbers on Truecaller's product, [published by Google](https://developer.android.com/stories/apps/truecaller), and they should be read as an existence proof rather than a benchmark. The transferable part is the diagnosis: a 50% two-month cancellation rate looked like a product problem and turned out to be substantially a communication and payments problem. They could only tell the difference once the states were separated.
 
 ## The build, honestly described
 

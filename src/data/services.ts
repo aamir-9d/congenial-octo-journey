@@ -70,7 +70,7 @@ export const SERVICES: Service[] = [
     summary: 'A full review from the ad to the renewal, with a written fix for each finding.',
     title: 'Mobile Attribution Audit for Subscription Apps — E2E Apps',
     description:
-      'An independent audit of your AppsFlyer, Adjust or Singular setup: what is wrong, how it shows up, and a written fix for each finding.',
+      'An independent mobile attribution audit of your AppsFlyer, Adjust or Singular setup: what is wrong, how it shows up, and a written fix for each finding.',
     eyebrow: 'ATTRIBUTION AUDIT',
     h1: 'Mobile attribution audit for subscription apps',
     lead: 'A mobile attribution audit checks whether your MMP, ad accounts, app code and subscription platform agree about where users and revenue come from. At E2E Apps, I review AppsFlyer, Adjust and Singular setups, rank what is wrong by impact, and give your developers a written fix for each item.',
@@ -262,6 +262,7 @@ export const SERVICES: Service[] = [
     ],
     ask: 'Find out what your app sends before the prompt is answered.',
     related: ['skan-adattributionkit-setup', 'subscription-revenue-tracking', 'mobile-attribution-audit'],
+    post: { href: '/blog/consent-granted-install-without-idfa', label: 'Why an install arrives without the advertising ID' },
   },
   {
     slug: 'event-tracking-plan',
@@ -318,6 +319,20 @@ export const SERVICES: Service[] = [
         list: ['Draft', 'Build', 'Staging', 'Checked', 'Live'],
         ordered: true,
         note: 'Each event is tested on both platforms before it is mapped to an ad partner. Purchase, trial and renewal values are covered in [subscription revenue tracking](/services/subscription-revenue-tracking).',
+      },
+      {
+        title: 'Example: ad partner mapping for a made-up app',
+        text: 'A subscription app with a free trial. An illustration, not a client.',
+        table: {
+          head: ['Event', 'Sent to ad partners', 'Why'],
+          rows: [
+            ['paywall_viewed', 'No', 'Diagnostic; it stays in analytics'],
+            ['onboarding_completed', 'No', 'Too far from value to optimise for'],
+            ['trial_started', "Yes, as the partner's standard trial event", 'Close to value and frequent enough to learn from'],
+            ['subscription_purchased', "Yes, with revenue, as the partner's standard purchase event", 'The value the campaign is paid to find'],
+          ],
+        },
+        wide: true,
       },
     ],
     faqs: [

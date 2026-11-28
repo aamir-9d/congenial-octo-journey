@@ -52,7 +52,7 @@ It moves quietly and it changes the arithmetic of everything else. Shift a cohor
 
 Neither movement is a business change. Both look like one on a dashboard. If you have run a plan-mix experiment and not held SKU composition as a control, the result is uninterpretable — and mix shifts are exactly what a paywall redesign produces.
 
-We covered a case of this in detail: a [PDF scanner app whose MRR rose 68% while subscriber count rose only 16%](the-dialog-between-the-trial-button-and-the-trial), where the gap was entirely billing frequency.
+We covered a case of this in detail: a [PDF scanner app whose MRR rose 68% while subscriber count rose only 16%](/blog/the-dialog-between-the-trial-button-and-the-trial), where the gap was entirely billing frequency.
 
 ## What good instrumentation looks like here
 

@@ -26,7 +26,7 @@ Google Play has three mechanisms for this, and two of them are on by default —
 
 **Account Hold** suspends access while the same recovery runs. Configurable from 0 to 60 days. The renewal date resets when payment succeeds.
 
-The two are sequential, not alternatives: grace period first with access, then hold without it. Play requires the combined recovery window to be **at least 30 days and no more than 60**, and the grace period cannot exceed the base plan's billing period — which quietly rules out a 30-day grace period on a weekly plan.
+The two are sequential, not alternatives: grace period first with access, then hold without it. Play requires the combined recovery window to be **[at least 30 days and no more than 60](https://support.google.com/googleplay/android-developer/answer/12154973)**, and the grace period cannot exceed the base plan's billing period — which quietly rules out a 30-day grace period on a weekly plan.
 
 **In-app messaging** is the third, and it is the one that requires an actual integration: one module in Play Billing Library 5.0 or newer. Play detects the failed payment itself and surfaces a prompt that deep-links into the payment update screen. There is no developer-side check to write.
 
@@ -67,10 +67,10 @@ The two are sequential, not alternatives: grace period first with access, then h
 
 These are Google's own figures, from Google's own tests, and they are worth taking as a ceiling rather than a forecast:
 
-- **Account Hold:** 8% lower involuntary churn and 35% higher recovery rates.
-- **In-app messaging:** roughly 2× subscription recovery when users saw the message, from experiments with early adopters.
+- **Account Hold:** 8% lower involuntary churn and 35% higher recovery rates ([Google, 2020](https://android-developers.googleblog.com/2020/06/new-features-to-acquire-and-retain-subscribers.html)).
+- **In-app messaging:** roughly 2× subscription recovery when users saw the message, from experiments with early users ([Google, 2022](https://android-developers.googleblog.com/2022/11/optimization-flexibility-and-growth-with-play-commerce.html)).
 - **Grace Period:** +57% recovery rate cited for granting extra days to fix payment issues.
-- **Tuning both together:** up to a 10% reduction in involuntary churn rates, based on internal data and early testing.
+- **A longer recovery window:** developers who extended it from 30 to 60 days saw an average 10% reduction in involuntary churn for renewals ([Google, 2025](https://android-developers.googleblog.com/2025/05/io-2025-whats-new-in-google-play.html)).
 
 Every one of those carries a qualifier in the source, and the qualifiers matter. "Up to" is doing real work in that last figure. "When users saw the message" is doing real work in the second — it is a conditional rate, not a population rate, and your population rate depends on how many failed-payment users open the app at all during the window.
 
