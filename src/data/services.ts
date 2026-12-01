@@ -137,6 +137,7 @@ export const SERVICES: Service[] = [
     ],
     ask: "Send me your MMP setup. I'll tell you what's broken in it.",
     related: ['skan-adattributionkit-setup', 'event-tracking-plan', 'subscription-revenue-tracking'],
+    post: { href: '/blog/web-to-app-and-the-appsflyer-smart-script', label: 'Web-to-app and the AppsFlyer Smart Script' },
   },
   {
     slug: 'skan-adattributionkit-setup',
@@ -344,6 +345,7 @@ export const SERVICES: Service[] = [
     ],
     ask: "Send me your event list. I'll show you what it can't answer.",
     related: ['subscription-revenue-tracking', 'mobile-attribution-audit', 'skan-adattributionkit-setup'],
+    post: { href: '/blog/google-tag-manager-meta-and-google-ads', label: 'Google Tag Manager for Meta and Google Ads' },
   },
   {
     slug: 'subscription-revenue-tracking',

@@ -19,6 +19,8 @@ E2E Apps is two specialists: one owns the growth loop, the second owns the infra
 - [Audit findings](https://e2eapp.com/mmp-audit-findings): What mobile attribution (MMP) audits of AppsFlyer, Adjust and Singular setups keep finding: ATT handling, revenue events, SKAN, postbacks and more.
 - [Case studies](https://e2eapp.com/case-studies): What was wrong, what changed, the numbers, and what each comparison cannot show.
 - [Blog](https://e2eapp.com/blog): Findings from live mobile measurement stacks.
+- [Web-to-app and the AppsFlyer Smart Script](https://e2eapp.com/blog/web-to-app-and-the-appsflyer-smart-script): Why to send ad traffic to the website first, especially on iOS, and how a Smart Script carries the click into the app.
+- [Google Tag Manager for Meta and Google Ads](https://e2eapp.com/blog/google-tag-manager-meta-and-google-ads): Why to set up GTM, and how to add Google Ads and the Meta Pixel and Conversions API without double counting.
 
 ## Tools
 

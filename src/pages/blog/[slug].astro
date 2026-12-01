@@ -1,4 +1,5 @@
 ---
+import fs from 'node:fs';
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Nav from '../../components/Nav.astro';
@@ -60,6 +61,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 const home = new URL(`${base}/`, Astro.site).href;
 const url = new URL(`${base}/blog/${post.id}`, Astro.site).href;
+/* The post's own share card when build-og-cards.mjs has made one (every
+   indexed post has one; tests/seo.test.ts checks), else the site card. */
+const ogImage = fs.existsSync(`public/og/blog-${post.id}.png`) ? `/og/blog-${post.id}.png` : '/og-image.png';
 const publisher = { '@type': 'Organization', '@id': `${home}#business`, name: 'E2E Apps', url: home };
 const schema = {
   '@context': 'https://schema.org',
@@ -67,9 +71,10 @@ const schema = {
   headline: post.data.title,
   description,
   datePublished: post.data.date.toISOString().slice(0, 10),
+  dateModified: post.data.date.toISOString().slice(0, 10),
   mainEntityOfPage: url,
   url,
-  image: new URL(`${base}/og-image.png`, Astro.site).href,
+  image: new URL(`${base}${ogImage}`, Astro.site).href,
   inLanguage: 'en',
   articleSection: post.data.tag,
   author: author
