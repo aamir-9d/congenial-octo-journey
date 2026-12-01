@@ -77,3 +77,5 @@ Once the release is out, three numbers tell you whether it worked.
 **The not-determined share.** A large or growing share of installs with no answer points to the prompt not appearing, appearing behind a screen people abandon, or the wait ending before they reach it. Split it by app version and by campaign. A jump that starts with one release is a start-up change, not a change in your users.
 
 **Allowed installs with no identifier.** If your MMP's raw data lets you see the ATT status next to the identifier, any install that is authorised but has an empty identifier is the race described above, caught in the act. That count should be zero after the fix, and checking it on every release is the cheapest way to keep it there.
+
+Fixing the order recovers the identifier for users who allow tracking. For the many who decline, measurement has to start before the app: [web-to-app with the AppsFlyer Smart Script](/blog/web-to-app-and-the-appsflyer-smart-script) records the ad click on your own website, whatever the user later answers.

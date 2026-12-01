@@ -11,13 +11,17 @@ cta: >-
 related: event-tracking-plan
 ---
 
+Google Tag Manager (GTM) is one container on your website that loads every marketing and analytics tag, and decides when each one runs and with what consent. This guide from E2E Apps covers why to set it up and how to add Google Ads and Meta to it without counting a conversion twice.
+
 Every ad platform asks for a piece of code on your website. Google Ads wants its tag, Meta wants its pixel, TikTok wants its own, and analytics wants another. Pasted straight into the site, each one needs a developer, a release, and a guess about whether it still works three months later.
 
 Google Tag Manager puts all of them in one container. The website loads the container once, and everything else is set up, tested and published from GTM's own screens. That is the whole idea, and it is why almost every growth team ends up with one.
 
 It is also why the container becomes the place where measurement quietly goes wrong. We regularly open containers in which the same purchase is counted twice, tags fire before the visitor has agreed to anything, and a test setting from launch day is still live. None of that shows up as an error. It shows up as numbers that do not agree.
 
-## Why set up Google Tag Manager at all
+## Why set up Google Tag Manager?
+
+So that every tag lives in one place, changes go live without a developer, each change can be previewed and rolled back, and consent is enforced once for every tag.
 
 **One place for every tag.** The site carries one snippet. Adding Meta, Google Ads or a new analytics event is a change in GTM, not a change to the website's code.
 
@@ -31,7 +35,7 @@ It is also why the container becomes the place where measurement quietly goes wr
 
 > **Want this set up for you?** We build GTM containers for app and subscription businesses: consent, Google Ads, Meta, GA4 and, if you have an app, the web-to-app links. [Tell us about your site](/#contact) and we will reply with what it needs.
 
-## Before you build: what to have ready
+## What do you need before building a GTM container?
 
 Gather these first. Most broken containers were built tag by tag, as each request came in, without them.
 
@@ -42,7 +46,7 @@ Gather these first. Most broken containers were built tag by tag, as each reques
 - **The conversions you actually report on**, named once and used everywhere: for example `generate_lead`, `sign_up` and `purchase`, which are among [GA4's recommended event names](https://support.google.com/analytics/answer/9267735), with value, currency and an order ID on purchases.
 - **Whether there is an app.** If there is, the store buttons on the website need the web-to-app setup in [our post on the Smart Script](/blog/web-to-app-and-the-appsflyer-smart-script).
 
-## Install it once, and completely
+## How should the GTM snippet be installed?
 
 GTM gives you two pieces of code: a script for the page `<head>` and a `<noscript>` part for just after the opening `<body>`. Install both, and install them once.
 
@@ -52,7 +56,7 @@ Three install mistakes come up again and again:
 - **The container loaded twice**, once by the theme and once by a plugin. Every tag fires twice.
 - **The same IDs also hard-coded on the page.** If the developer added the Google tag or the Meta pixel directly and GTM adds them as well, every page view and conversion is counted twice. Pick one source for each ID, and make it GTM.
 
-## Consent comes first
+## Consent mode in Google Tag Manager
 
 The consent banner's tag runs on **Consent Initialization - All Pages**, before anything else. It sets the defaults, then updates them when the visitor chooses.
 
@@ -60,7 +64,7 @@ Under Google's Consent Mode, four signals matter for ads and analytics: `ad_stor
 
 Then give every marketing tag (Meta, TikTok, LinkedIn and the rest) an additional consent requirement of `ad_storage`, and check that no tag also has a second "All Pages" trigger that bypasses the wait. That second trigger is the most common way a consent setup is defeated without anyone noticing.
 
-## Google Ads in GTM
+## Google Ads conversion tracking in GTM
 
 Google Ads needs three pieces, in this order.
 
@@ -72,7 +76,7 @@ Google Ads needs three pieces, in this order.
 
 **Enhanced conversions** add a hashed copy of the email or phone number the visitor typed, so Google can match more conversions to clicks. It is [switched on in the Google tag](https://support.google.com/google-ads/answer/13262500) ("Allow user-provided data capabilities"), with the data supplied by a user-provided data variable in GTM. Set it up for the same Google Ads account the conversion belongs to; mixing accounts is a quiet way for it to do nothing.
 
-## Meta in GTM
+## Meta Pixel and Conversions API in GTM
 
 Meta has two halves: the pixel in the browser and the Conversions API from a server. Use both, and make them agree.
 
@@ -86,7 +90,7 @@ Two server-side habits to keep: never leave a test event code in production (it 
 
 > **Need the Conversions API working without double counting?** We set up the pixel, the server container and the deduplication, and we show you the matched events in Meta before we call it done. [Ask us to set it up](/#contact).
 
-## Check before you publish
+## What to check before publishing a GTM container
 
 Every time, not just the first time:
 
@@ -96,7 +100,7 @@ Every time, not just the first time:
 4. **Publish with a version name and a note** that says what changed and why. Delete stale workspaces.
 5. **Compare the numbers after a day or two** across GA4, Google Ads and Meta. They will never match exactly, but a gap of double means something is firing twice.
 
-## What we keep finding in containers
+## What goes wrong in GTM containers?
 
 Across the containers we review, the same handful of problems account for most of the wrong numbers:
 
@@ -109,6 +113,6 @@ Across the containers we review, the same handful of problems account for most o
 
 Each of these is a few minutes to fix once found. Finding them is the work.
 
-## A naming habit that pays for itself
+## A GTM naming convention that pays for itself
 
 Name everything so the next person can read the container without you. A pattern that works: `Platform - Type - Detail` for tags (`GA4 - Event - generate_lead`, `Meta - Event - Lead`, `Ads - Conversion - purchase`), `CE - event_name` for custom event triggers, and `DLV -` for data layer variables, with one folder per platform.

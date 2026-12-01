@@ -11,13 +11,17 @@ cta: >-
 related: mobile-attribution-audit
 ---
 
+Web-to-app tracking follows a person from an ad, through your website, into your app, so the install and the payment are credited to the campaign that started them. E2E Apps sets it up with the AppsFlyer Smart Script, and this is how it works.
+
 A user sees your ad, taps it, and lands on your website. They read, compare a plan or two, and tap "Download on the App Store". A few minutes later they open the app.
 
 In your attribution tool, that person is usually organic. The ad that started it, the campaign, the keyword: gone. The store button on the website was a plain link, the store passed nothing on, and the app had no way to know where the person came from.
 
-Web-to-app is the practice of sending ad traffic to your website first, on purpose, and then carrying what you know about the click through to the app. Done properly, it is one of the most useful things a subscription app can set up, and on iOS it is often the clearest view of paid traffic you have.
+Done properly, web-to-app is one of the most useful things a subscription app can set up, and on iOS it is often the clearest view of paid traffic you have.
 
-## Why send ad traffic to the web first
+## Why send ad traffic to the web first?
+
+Because a payment on your website keeps more of the money, the ad click is measured on a page you control, and the offer can be tested before anyone reaches a store.
 
 **You keep more of each payment.** Inside the app, a subscription goes through the store, and the store takes its cut. Apple keeps [30% of an auto-renewing subscription in its first year and 15% after](https://developer.apple.com/app-store/subscriptions/) (15% from the start for members of the [App Store Small Business Program](https://developer.apple.com/app-store/small-business-program/)). Google Play's service fee changed in 2026: for users in the US, the EEA and the UK who install from 30 June 2026, [subscriptions carry a 10% fee plus a 5% billing fee](https://support.google.com/googleplay/android-developer/answer/112622), and elsewhere the long-standing 15% still applies. A purchase made on your website pays no store fee, only your payment processor's, which for a standard US card on [Stripe is 2.9% plus 30 cents](https://stripe.com/pricing).
 
@@ -27,7 +31,7 @@ The rules on sending iOS users from the app to the web are moving too. Apple's [
 
 **You can test before the store.** A landing page can explain the product, show the price, and filter out people who would never subscribe, before anyone downloads anything. That is cheaper to change than an app release.
 
-## Why it matters most on iOS
+## Why does web-to-app matter most on iOS?
 
 On iOS, the app can only use the advertising identifier if the user allows tracking. Most do not. AppsFlyer reports that [about 40% of users who see the prompt allow tracking, and about 30% overall](https://www.appsflyer.com/blog/measurement-analytics/att-opt-in-measurement) once you count those who are never shown it. For the rest, an install cannot be tied to the ad click one to one.
 
@@ -37,13 +41,15 @@ Be clear about one limit. When AppsFlyer matches a website click to an iOS insta
 
 > **Want web-to-app set up for you?** We set up the website side (the Smart Script, the store buttons, the click IDs and the consent rules), and we show you the clicks and installs arriving in AppsFlyer before we hand it over. [Tell us about your app and website](/#contact).
 
-## The gap a Smart Script closes
+## What does the AppsFlyer Smart Script do?
+
+It turns the plain store buttons on your website into OneLinks that carry the visitor's campaign details, so the install is credited to the campaign instead of being counted as organic.
 
 A store button on a website is just a link to the App Store or Google Play. The store does not pass your campaign tags on to the app. Without something in between, every install that came through your website looks the same: organic, or "website" at best.
 
 AppsFlyer's answer is a OneLink: a link that records the click with its campaign details, then sends the user on to the right store. The **Smart Script** is a small script on your website that builds that OneLink for each visitor, from whatever arrived on the landing page URL. AppsFlyer describes it as something that [can be set up by the marketer in Google Tag Manager](https://support.appsflyer.com/hc/en-us/articles/360000677217), without a developer changing the site.
 
-## How it works, step by step
+## How does the Smart Script work, step by step?
 
 1. **The ad click lands on your page** with its tags on the URL: `utm_source`, `utm_campaign`, `utm_medium`, and click IDs such as `gclid` or `fbclid`.
 2. **The Smart Script reads them** and [maps each one to a OneLink parameter](https://support.appsflyer.com/hc/en-us/articles/4413588932241): the media source (`pid`), the campaign (`c`), and the channel, ad set and ad. Click IDs go into the spare `af_sub1` to `af_sub5` fields so they appear in AppsFlyer's raw data. The media source is mandatory; with nothing on the URL, the script falls back to a default you choose, such as `website`.
@@ -55,7 +61,7 @@ AppsFlyer's answer is a OneLink: a link that records the click with its campaign
 
 For desktop visitors, who cannot install a phone app from the page they are on, the script can draw a QR code carrying the same OneLink (`displayQrCode`), so the phone that scans it is attributed to the same campaign.
 
-## How we set it up, at a high level
+## How do you set up a Smart Script in Google Tag Manager?
 
 We set up a Smart Script as four pieces in Google Tag Manager. If GTM itself needs setting up, our [Google Tag Manager post](/blog/google-tag-manager-meta-and-google-ads) covers it.
 
@@ -69,7 +75,7 @@ We set up a Smart Script as four pieces in Google Tag Manager. If GTM itself nee
 
 All four respect the consent banner: they wait for the permission your regions require, and only then run.
 
-## What we keep finding in Smart Script setups
+## What goes wrong in Smart Script setups?
 
 These come up again and again when we review existing setups. Each one quietly sends installs back to organic.
 
@@ -85,11 +91,11 @@ Each of these takes minutes to fix once found. The hard part is checking the liv
 
 > **Not sure your Smart Script is doing anything?** Send us your website and OneLink template. We will tap through it on a phone and a desktop and tell you what AppsFlyer receives. [Ask us to check it](/#contact).
 
-## Close the loop: the payment
+## How is the payment measured after web-to-app?
 
 Web-to-app does the most when the money is measured too. If the user subscribes on your website, report that purchase to the ad platform and to AppsFlyer from your server, with the same click details you kept at the start, so the campaign that earned it gets the credit. If they subscribe in the app, the store's server notifications carry the renewals your SDK never sees. Either way, the subscription has to reach the platforms once, with its value, and not twice. That is the work behind [subscription revenue tracking](/services/subscription-revenue-tracking).
 
-## A short checklist
+## A web-to-app checklist
 
 - The store buttons on your live site point to a OneLink, not straight to a store, on phone and desktop.
 - A test click from a URL with `utm_source` and `utm_campaign` shows up in AppsFlyer's raw data with those values, and with your click ID in its `af_sub` slot.
