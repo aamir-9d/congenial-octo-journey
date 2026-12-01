@@ -11,6 +11,7 @@ names, keys, client names or anything confidential here.
 
 | Session | Summary |
 | --- | --- |
+| [2026-12-01](2026-12-01.md) | Two new posts: web-to-app with the AppsFlyer Smart Script, and Google Tag Manager for Meta and Google Ads |
 | [2026-11-29](2026-11-29.md) | Email moved to Google Workspace: MX to Google, Cloudflare forwarding removed, form leads to info@, site address hello@ to info@ |
 | [2026-11-28](2026-11-28.md) | Light theme given a full palette. Second session: phone layout audit and fixes, Calculator in the menu, /automation states the offer. Third: SEO audit fixes, implementation plans folder, first MCP tools. Later: MCP server live at mcp.e2eapp.com, new Automation page. Last: free MCP set-up guides for Claude, Codex and Gemini, linked from /automation |
 | [2026-11-27](2026-11-27.md) | Whole site rebuilt in the approved redesign, with light and dark themes; Founders hidden on the homepage until portraits exist; all pages sent to IndexNow; homepage restructured around the services |
