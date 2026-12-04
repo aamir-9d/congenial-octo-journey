@@ -18,6 +18,8 @@ keys, client names, prices or anything confidential in a plan.
 | [e2e-apps-mcp-plan.md](e2e-apps-mcp-plan.md) | The E2E Apps MCP server | What is built, in what order, and what waits on the owner? |
 | [mcp-launch-and-automation-page-plan.md](mcp-launch-and-automation-page-plan.md) | Deploying the MCP, account sign-in, listings, the new Automation page | In what order does it go live, and what do Google and the assistants require? |
 | [seo-prompt-set-two-plan.md](seo-prompt-set-two-plan.md) | Search | Which of a second set of thirteen SEO prompts to use, and how? |
+| [design-system-2026-12-04-plan.md](design-system-2026-12-04-plan.md) | One design system for every page; full-site audit | How do we lock the design so every page and post follows it, and what is wrong today? |
+| [design-unslop-2026-12-04-plan.md](design-unslop-2026-12-04-plan.md) | Look, reading load and motion | Why the site reads as AI-made and wordy, and what to change in what order? |
 | [seo-audit-2026-11-28-plan.md](seo-audit-2026-11-28-plan.md) | Search and AI answers | Which audit actions are done in code, and which are left? |
 
 Older plans written before this folder existed: `docs/redesign-plan.md`,
