@@ -11,6 +11,7 @@ names, keys, client names or anything confidential here.
 
 | Session | Summary |
 | --- | --- |
+| [2026-12-06](2026-12-06.md) | Six new posts: break-even CPI, blended ROAS, reconciling ad platform, MMP and RevenueCat, day-one trial switch-offs, unattributed Meta server events, SKAN values updated on device |
 | [2026-12-04](2026-12-04.md) | Outreach lead sheet refreshed from Sensor Tower (3 Nov - 2 Dec); 97 new publishers added, contacts found for 96; design audit, proposal boards, and a full-site audit with a plan to lock one design system, and every page template drawn in that system; no site change |
 | [2026-12-01](2026-12-01.md) | Two new posts: web-to-app with the AppsFlyer Smart Script, and Google Tag Manager for Meta and Google Ads |
 | [2026-11-29](2026-11-29.md) | Email moved to Google Workspace: MX to Google, Cloudflare forwarding removed, form leads to info@, site address hello@ to info@ |
