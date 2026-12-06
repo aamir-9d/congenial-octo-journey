@@ -11,7 +11,7 @@ names, keys, client names or anything confidential here.
 
 | Session | Summary |
 | --- | --- |
-| [2026-12-04](2026-12-04.md) | Outreach lead sheet refreshed from Sensor Tower (3 Nov - 2 Dec); 97 new publishers added, contacts found for 96; design audit, proposal boards, and a full-site audit with a plan to lock one design system; no site change |
+| [2026-12-04](2026-12-04.md) | Outreach lead sheet refreshed from Sensor Tower (3 Nov - 2 Dec); 97 new publishers added, contacts found for 96; design audit, proposal boards, and a full-site audit with a plan to lock one design system, and every page template drawn in that system; no site change |
 | [2026-12-01](2026-12-01.md) | Two new posts: web-to-app with the AppsFlyer Smart Script, and Google Tag Manager for Meta and Google Ads |
 | [2026-11-29](2026-11-29.md) | Email moved to Google Workspace: MX to Google, Cloudflare forwarding removed, form leads to info@, site address hello@ to info@ |
 | [2026-11-28](2026-11-28.md) | Light theme given a full palette. Second session: phone layout audit and fixes, Calculator in the menu, /automation states the offer. Third: SEO audit fixes, implementation plans folder, first MCP tools. Later: MCP server live at mcp.e2eapp.com, new Automation page. Last: free MCP set-up guides for Claude, Codex and Gemini, linked from /automation |
