@@ -108,3 +108,5 @@ The PCM report is in JSON and looks like this:
 Mastering SKAN empowers advertisers to stay competitive in the iOS ecosystem. By optimizing ad attribution and aligning with privacy standards, you can drive meaningful results while building trust with users.
 
 This post predates AdAttributionKit, Apple's newer framework that works alongside SKAdNetwork. How the two fit together today is covered on the [SKAN and AdAttributionKit setup](/services/skan-adattributionkit-setup) page.
+
+One thing that catches subscription apps: the conversion value can only be updated by the app on the device. [SKAN conversion values only change on the device](/blog/skan-conversion-values-change-on-the-device) explains what that means for purchases confirmed on your server.

@@ -99,3 +99,5 @@ The other open question is price. The weekly plan sits at what the monthly plan 
 The defect was not in the measurement stack. Attribution was fine, the events fired, the dashboard was accurate — it accurately reported a 0.6% install-to-trial rate for four months. No amount of attribution work would have surfaced this, because nothing was misattributed.
 
 What surfaced it was walking the funnel as a user, on a device, to the point where money changes hands. A conversion rate that has been flat for months is not a baseline. It is a description of something, and it is worth finding out what.
+
+A fix like this also changes what the app can afford to pay for an install, so any cost targets set before it are out of date. [Your break-even CPI moves every time the paywall changes](/blog/break-even-cpi-moves-with-your-paywall) shows how to redo the sum.
