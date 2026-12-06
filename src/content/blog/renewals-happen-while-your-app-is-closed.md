@@ -106,3 +106,5 @@ Two checks, both quick:
 2. **Look at a channel's ROAS at day 30 versus day 180.** If it barely moves, you are almost certainly not sending renewals. Real subscription cohorts keep accruing; a flat line means the measurement stopped, not the revenue.
 
 Neither requires a project to answer. Both change what you do next.
+
+Once renewals are being sent, the ad platform, the MMP and the subscription backend will still not agree exactly. [Reconcile them in this order](/blog/reconcile-ad-platform-mmp-and-revenuecat) to find out why. And if Meta receives the renewals but credits none of them to an ad, [the identifiers are probably missing](/blog/meta-cannot-attribute-server-subscription-events).

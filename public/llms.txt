@@ -21,6 +21,12 @@ E2E Apps is two specialists: one owns the growth loop, the second owns the infra
 - [Blog](https://e2eapp.com/blog): Findings from live mobile measurement stacks.
 - [Web-to-app and the AppsFlyer Smart Script](https://e2eapp.com/blog/web-to-app-and-the-appsflyer-smart-script): Why to send ad traffic to the website first, especially on iOS, and how a Smart Script carries the click into the app.
 - [Google Tag Manager for Meta and Google Ads](https://e2eapp.com/blog/google-tag-manager-meta-and-google-ads): Why to set up GTM, and how to add Google Ads and the Meta Pixel and Conversions API without double counting.
+- [Break-even CPI moves with your paywall](https://e2eapp.com/blog/break-even-cpi-moves-with-your-paywall): How to calculate break-even CPI and break-even cost per trial for a subscription app, and when to reset the bid target.
+- [Blended ROAS hides the losing campaign](https://e2eapp.com/blog/blended-roas-hides-the-losing-campaign): Reading app campaigns by campaign and install week, and judging each budget step by its marginal CPA.
+- [Reconcile ad platform, MMP and RevenueCat data](https://e2eapp.com/blog/reconcile-ad-platform-mmp-and-revenuecat): Four checks, in order, that explain why the three report different numbers: definition, clock, population, money.
+- [Trials switched off on day one](https://e2eapp.com/blog/trials-switched-off-on-day-one): Why the share of trials that turn off auto-renew on day one predicts cost per subscriber, and how to send a qualified-trial event.
+- [Meta receives subscription events but credits no ad](https://e2eapp.com/blog/meta-cannot-attribute-server-subscription-events): Why server-sent subscription events reach Meta unattributed, and three checks for RevenueCat and Conversions API setups.
+- [SKAN conversion values only change on the device](https://e2eapp.com/blog/skan-conversion-values-change-on-the-device): Why a server-side purchase does not update the SKAdNetwork or AdAttributionKit conversion value until the app runs.
 
 ## Tools
 

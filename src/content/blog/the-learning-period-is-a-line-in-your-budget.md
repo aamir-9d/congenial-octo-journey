@@ -101,3 +101,5 @@ If you want one number to watch: how many days pass between edits to a campaign,
 - **Write down what you expect before you change anything**, so you can tell later whether the change worked or the campaign simply finished learning.
 - **Cap edits at a fifth**, and accept larger ones only for a reason that is not "performance looks bad".
 - **Read the change log before the performance report** when something moves. Most sudden drops have a cause you can date.
+
+When you do raise a budget, judge the step by what the extra spend bought, not by the new average: [blended ROAS hides the campaign that is losing money](/blog/blended-roas-hides-the-losing-campaign) shows how to work out the marginal cost of each step.

@@ -60,3 +60,5 @@ All of that is downstream of knowing who is at risk, which is a modelling proble
 ## The short version
 
 Cancellation is a funnel with at least six states and several interventions that may already be live in your account. The reason it looks like a single event is that it arrives in your analytics as one — and that is a fixable problem that has to be fixed before any of the retention work can be judged.
+
+The earliest point in that funnel is often the first day of a trial. [The trials switched off on day one](/blog/trials-switched-off-on-day-one) shows how that one number separates campaigns that buy trials from campaigns that buy subscribers.
